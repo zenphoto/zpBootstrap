@@ -1,5 +1,5 @@
 <?php
-if ((getNumAlbums() > 0) && (getNumImages() > 0)) {
+if ((getNumAlbums() == 0) && (getNumImages() == 0)) {
 	include('album_standard.php');
 } else {
 	include('inc_header.php');
@@ -26,7 +26,7 @@ if ((getNumAlbums() > 0) && (getNumImages() > 0)) {
 		if (hasAlbums()) {
 			include('inc_print_album_thumb.php');
 		}
-		if (isImagePage()) {
+		if (zpB_hasImages()) {
 			include('inc_print_image_thumb.php');
 		}
 

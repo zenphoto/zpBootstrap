@@ -167,4 +167,31 @@ function zpB_getLink($content) {
 	return $link;
 }
 
+/**
+ * Same result as the core isImagePage()/hasImages(), but computed independently of them so
+ * this theme isn't exposed to a zp-core bug (confirmed present on 1.7a): for an album with no
+ * sub-albums, every one of its pages is an image page - there is no "album pages before
+ * images start" concept to compute at all. hasImages() does not special-case this: it treats
+ * getTotalPages() (the combined album+image page count) as if it were "the page number where
+ * images start", which only happens to work out when that count is 1; for any pure-image
+ * album spanning more than one page (e.g. 55 images / 16 per page = 4 pages) it returns false
+ * on every page except the last, so only the final page would ever show its images.
+ *
+ * @return bool
+ */
+function zpB_hasImages() {
+	if (getNumImages()) {
+		if (getNumAlbums() == 0) {
+			return true;
+		}
+		global $_zp_page;
+		$imagestart = getTotalPages(true); // # of album pages
+		if (!getFirstPageImages()) {
+			$imagestart++; // then images start on the last album page.
+		}
+		return $_zp_page >= $imagestart;
+	}
+	return false;
+}
+
 ?>
